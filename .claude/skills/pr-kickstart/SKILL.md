@@ -1,6 +1,6 @@
 ---
 name: pr-kickstart
-description: Kick off the next pull request. Syncs git state (fetch + prune, fast-forward `dev`, offer to delete merged local branches), runs `/roadmap pull` so the doc matches GitHub, pulls the full body of every open issue on the active milestone, recommends a scoped grouping for the next PR with reasoning, confirms the scope with the caller, and then enters plan mode seeded with that scope. Use when the caller asks "what's next?", "start the next PR", "kickstart a PR", or similar. This skill never commits, pushes, or closes anything — it hands off to `/commit` once the plan is approved and implemented. Use when caller asks something like "what should we work on next?" or "start the next PR".
+description: Kick off the next pull request. Syncs git state (fetch + prune, fast-forward `dev`, offer to delete merged local branches), runs `/roadmap status` to check the roadmap against GitHub, pulls the full body of every open issue on the active milestone, recommends a scoped grouping for the next PR with reasoning, confirms the scope with the caller, and then enters plan mode seeded with that scope. Use when the caller asks "what's next?", "start the next PR", "kickstart a PR", or similar. This skill never commits, pushes, or closes anything — it hands off to `/commit` once the plan is approved and implemented. Use when caller asks something like "what should we work on next?" or "start the next PR".
 ---
 
 # pr-kickstart
@@ -92,18 +92,19 @@ Also prune stale remote-tracking refs — `git fetch --prune` above
 already did this, but note in the summary how many remote-tracking refs
 were pruned (from the fetch output) so the caller sees the cleanup.
 
-### 2. Roadmap sync
+### 2. Roadmap check
 
-Invoke the `roadmap` skill in `pull` mode via the `Skill` tool:
+Invoke the `roadmap` skill in `status` mode via the `Skill` tool:
 
 ```
-Skill(skill="roadmap", args="pull")
+Skill(skill="roadmap", args="status")
 ```
 
 Let it run to completion. If it reports `IN SYNC`, note that and move
-on. If it edits `docs/ROADMAP.md`, show the diff to the caller and
-mention that the doc edit will need to land via `/commit` as part of
-(or alongside) the upcoming PR — but **do not** commit it from this
+on. If it reports `DRIFT` (the prose cites issues that closed or
+moved), show the stale references to the caller and mention that the
+prose fix will need to land via `/commit` as part of (or alongside)
+the upcoming PR — but **do not** edit `docs/ROADMAP.md` from this
 skill.
 
 If the roadmap skill reports `ORPHANED` (scope without issues),
@@ -224,10 +225,10 @@ happens only after the plan is approved and implementation begins.
 - **Never create an issue.** That's `/roadmap push`.
 - **Never auto-stash or auto-discard the working tree.** A dirty tree
   is a stop condition, not a problem to route around.
-- **Never skip the roadmap sync** "to save time". The whole point is
-  that the issue list this skill reasons about is consistent with the
-  doc — skipping the sync makes every downstream recommendation
-  suspect.
+- **Never skip the roadmap check** "to save time". The whole point is
+  that the issues this skill reasons about are consistent with the
+  doc's scope — skipping the check makes every downstream
+  recommendation suspect.
 - **Never enter plan mode without explicit scope confirmation.** Plan
   mode is cheap to enter but annoying to exit mid-thought; the caller
   should know what they're planning before it opens.
@@ -241,4 +242,4 @@ happens only after the plan is approved and implementation begins.
 - Root `CLAUDE.md` §Workflow — branch topology and the "every PR
   through a feature branch into `dev`" rule.
 - `docs/ROADMAP.md` — milestone narrative; this skill reads it
-  indirectly via the roadmap sync.
+  indirectly via the roadmap check.
