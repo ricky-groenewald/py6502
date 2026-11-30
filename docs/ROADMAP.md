@@ -62,10 +62,6 @@ wrong here, every later release pays for it.
 - Documentation: README + per-package READMEs, in-source comments on the 6502
   core.
 
-**Open issues in GitHub milestone "v0.1 Release - First 6502 release":**
-
-_None — milestone closed._
-
 **Explicit non-goals for v0.1.**
 
 - No PPU, no sprites, no audio, no controllers.
@@ -153,52 +149,17 @@ foundation bullets below and `docs/ARCHITECTURE.md` §4.
   Coverage grows to the PPU, mappers, and multi-unit clocking as they
   land; nestest ([#73](https://github.com/ricky-groenewald/py6502/issues/73))
   joins the same harness.
+- End-of-milestone passes, both before the v0.2 tag: a dedup, dead-code
+  and doc-drift cleanup
+  ([#64](https://github.com/ricky-groenewald/py6502/issues/64)) and a
+  performance audit with a new baseline
+  ([#65](https://github.com/ricky-groenewald/py6502/issues/65)).
 
-**Open issues in GitHub milestone "v0.2 Release - Famicom / NES release":**
-
-- [#2](https://github.com/ricky-groenewald/py6502/issues/2) — 6502: Create tests
-- [#4](https://github.com/ricky-groenewald/py6502/issues/4) — Github actions: Automated testing upon pushing / PR / etc.
-- [#12](https://github.com/ricky-groenewald/py6502/issues/12) — NES Emulation
-- [#13](https://github.com/ricky-groenewald/py6502/issues/13) — Cartridge Loading / Mappers
-- [#14](https://github.com/ricky-groenewald/py6502/issues/14) — Character / Tile map display
-- [#15](https://github.com/ricky-groenewald/py6502/issues/15) — Background Display
-- [#16](https://github.com/ricky-groenewald/py6502/issues/16) — Sprites Display
-- [#17](https://github.com/ricky-groenewald/py6502/issues/17) — Controller Input
-- [#18](https://github.com/ricky-groenewald/py6502/issues/18) — Audio
-- [#27](https://github.com/ricky-groenewald/py6502/issues/27) — Variable Timing/Clock Model
-- [#32](https://github.com/ricky-groenewald/py6502/issues/32) — Multiprocessing sim/frontend split
-- [#33](https://github.com/ricky-groenewald/py6502/issues/33) — Frontend library re-evaluation (DearPyGui friction)
-- [#40](https://github.com/ricky-groenewald/py6502/issues/40) — Create Input / Display abstracts
-- [#50](https://github.com/ricky-groenewald/py6502/issues/50) — Wire Klaus + Bruce Clark tests into pytest with perf reporting
-- [#62](https://github.com/ricky-groenewald/py6502/issues/62) — [BUG] BusController corrupts bus snapshot on debug peek — add peek/poke bypass
-- [#63](https://github.com/ricky-groenewald/py6502/issues/63) — Gate debug-monitor refresh to pause/step events
-- [#64](https://github.com/ricky-groenewald/py6502/issues/64) — v0.2 dedup + dead-code + doc-drift cleanup pass
-- [#65](https://github.com/ricky-groenewald/py6502/issues/65) — v0.2 performance audit + baseline
-- [#66](https://github.com/ricky-groenewald/py6502/issues/66) — R2A03 CPU variant (no-BCD + OAM/DMC DMA stall)
-- [#67](https://github.com/ricky-groenewald/py6502/issues/67) — NMI / IRQ wiring for NES peripherals
-- [#68](https://github.com/ricky-groenewald/py6502/issues/68) — PPU bus: VRAM, nametable mirroring, palette RAM
-- [#69](https://github.com/ricky-groenewald/py6502/issues/69) — PixelDisplay graphics primitive (bitmap framebuffer)
-- [#70](https://github.com/ricky-groenewald/py6502/issues/70) — PPU register window on main bus ($2000-$3FFF)
-- [#71](https://github.com/ricky-groenewald/py6502/issues/71) — Mapper component contract (runtime bank-switching shape)
-- [#72](https://github.com/ricky-groenewald/py6502/issues/72) — Bundled NES preset(s) + asset manifest entry
-- [#73](https://github.com/ricky-groenewald/py6502/issues/73) — nestest CPU conformance runner in CI
-- [#74](https://github.com/ricky-groenewald/py6502/issues/74) — PAL NES sim-side support
-- [#75](https://github.com/ricky-groenewald/py6502/issues/75) — Save states (snapshot + restore emulator state)
-- [#77](https://github.com/ricky-groenewald/py6502/issues/77) — Audit indexed-addressing dummy-read addresses across all opcode families
-- [#80](https://github.com/ricky-groenewald/py6502/issues/80) — Decouple the cycle pump from BusController into System
-- [#81](https://github.com/ricky-groenewald/py6502/issues/81) — BusController address mask, remove_component, and Memory mirrors
-- [#82](https://github.com/ricky-groenewald/py6502/issues/82) — Schema version 2: master clock, processors list, component ids, mirrors field
-- [#83](https://github.com/ricky-groenewald/py6502/issues/83) — Cross-component references and lifecycle fan-out
-- [#84](https://github.com/ricky-groenewald/py6502/issues/84) — CPU input lines: IRQ, NMI, and RDY
-- [#85](https://github.com/ricky-groenewald/py6502/issues/85) — Expose illegal-opcode mode in the UI
-- [#86](https://github.com/ricky-groenewald/py6502/issues/86) — Document the MOS6502 cycle state machine
-- [#89](https://github.com/ricky-groenewald/py6502/issues/89) — Config errors carry file name and line number
-- [#90](https://github.com/ricky-groenewald/py6502/issues/90) — NES I/O register window component ($4000-$401F)
-- [#91](https://github.com/ricky-groenewald/py6502/issues/91) — Keep issue and PR numbers inside docs/ only
-
-#2 and #4 are "v0.1 foundation" issues that live in the v0.2 milestone only
-because pytest/CI work will grow substantially as NES features land. The
-fixture scaffolding itself ships in v0.1; v0.2 expands it.
+[#2](https://github.com/ricky-groenewald/py6502/issues/2) (tests) and
+[#4](https://github.com/ricky-groenewald/py6502/issues/4) (CI) are "v0.1
+foundation" issues that live in the v0.2 milestone only because pytest/CI
+work will grow substantially as NES features land. The fixture scaffolding
+itself ships in v0.1; v0.2 expands it.
 
 ---
 
@@ -222,15 +183,6 @@ fixture scaffolding itself ships in v0.1; v0.2 expands it.
 - A packaged, themed DearPyGui build so the app stops looking like "raw
   dearpygui with default widgets".
 - 65C02 opcode support.
-
-**Open issues in GitHub milestone "v0.3 Release - Development Tools":**
-
-- [#5](https://github.com/ricky-groenewald/py6502/issues/5) — Add 65c02 opcode support
-- [#19](https://github.com/ricky-groenewald/py6502/issues/19) — Complete assembler solution
-- [#21](https://github.com/ricky-groenewald/py6502/issues/21) — Customize and package dearpygui/imgui
-- [#24](https://github.com/ricky-groenewald/py6502/issues/24) — Enable saving of code snippets
-- [#26](https://github.com/ricky-groenewald/py6502/issues/26) — Character Map / Sprite Editors
-- [#92](https://github.com/ricky-groenewald/py6502/issues/92) — Pin the Cython build dependency
 
 ---
 
@@ -278,12 +230,17 @@ history.
 
 ## Keeping this file and GitHub in sync
 
-GitHub milestones and issues are the source of truth. This file is a
-human-readable snapshot plus the *why*. The `/roadmap` skill (see
-`.claude/skills/roadmap/`) uses the `gh` CLI to reconcile the two in either
-direction: pulling the current issue list into this document, or opening
-stubs on GitHub for any scope mentioned here that doesn't yet have an
-issue.
+GitHub milestones and issues are the source of truth for what is scheduled
+and how far along it is. This file holds the goals, the scope of each
+milestone, and the non-goals, plus the *why*. It carries no list of open
+issues: that is live progress, and it lives on GitHub. An issue number
+appears here only where the scope prose points at the issue that holds the
+detail.
+
+The `/roadmap` skill (see `.claude/skills/roadmap/`) uses the `gh` CLI to
+check the two against each other. It reports scope mentioned here that has
+no issue, and issue numbers cited here that have since closed or moved, and
+it can open stubs on GitHub for scope that doesn't yet have an issue.
 
 Whenever scope changes — something drops, something moves between
 milestones, a non-goal becomes a goal — update **both** the GitHub milestone

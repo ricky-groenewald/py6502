@@ -658,8 +658,8 @@ version:
 - [SYSTEM_CONFIG.md](SYSTEM_CONFIG.md) — the declarative config
   contract, registry, validation rules, and how `System` interprets a
   config at build time.
-- [ROADMAP.md](ROADMAP.md) — milestones, open issues, and the
-  narrative of what's being built when.
+- [ROADMAP.md](ROADMAP.md) — milestones and the narrative of what's
+  being built when.
 - [adr/](adr/) — the decisions behind this design and the questions
   still open, one per file, each with a status.
 - [src/py6502/sim/CLAUDE.md](../src/py6502/sim/CLAUDE.md) — the
