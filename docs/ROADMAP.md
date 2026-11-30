@@ -3,8 +3,8 @@
 This is the narrative view of where `py6502` is going. The canonical source of
 truth for what is actually scheduled is the
 [GitHub milestones](https://github.com/ricky-groenewald/py6502/milestones)
-page — this document exists to give the milestones context and to record the
-design decisions that shaped them.
+page — this document exists to give the milestones context. The design
+decisions that shaped them are recorded in [`docs/adr/`](adr/), one per file.
 
 The tagline is **"Emulator of everything 6502"**: a free, hobbyist-friendly
 platform for emulating real 6502-era machines and for building new ones on

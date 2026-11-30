@@ -660,6 +660,8 @@ version:
   config at build time.
 - [ROADMAP.md](ROADMAP.md) — milestones, open issues, and the
   narrative of what's being built when.
+- [adr/](adr/) — the decisions behind this design and the questions
+  still open, one per file, each with a status.
 - [src/py6502/sim/CLAUDE.md](../src/py6502/sim/CLAUDE.md) — the
   non-negotiable performance rules, Cython conventions, and gotchas
   when touching `.pyx`/`.pxd` files.
