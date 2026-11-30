@@ -22,6 +22,20 @@ for the authoritative schedule.
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) — milestones, scope, non-goals, and
   git workflow.
 
+The decisions behind them, and the questions still open, are in
+[`docs/adr/`](docs/adr/), one per file.
+
+<!-- project-standard: working rules v1 -->
+## Documents
+
+- `docs/` holds `ARCHITECTURE.md`, `ROADMAP.md`, `architecture.html` and one file per decision in
+  `docs/adr/`, named `NNNN-title.md`.
+- Each ADR has a status: Decided (build to it), Proposed (build to it, but confirm), Open (ask
+  before assuming) or Superseded (replaced by a later ADR).
+- Markdown docs change in the same change as the code they describe.
+- `docs/architecture.html` is built from the Markdown and never edited by hand. Rebuild it only when
+  the owner asks, in a change of its own, never together with code.
+
 ## Repository layout
 
 ```
@@ -34,7 +48,7 @@ src/py6502/            single top-level package
 │   ├── system/        System façade + YAML loader + component registry
 │   └── assets/        Bundled BIOS ROMs, fonts, preset configs
 └── ui/                DearPyGui frontend (Py6502App + windows/widgets/utils)
-docs/                  ARCHITECTURE, SYSTEM_CONFIG, ROADMAP, PERFORMANCE
+docs/                  ARCHITECTURE, SYSTEM_CONFIG, ROADMAP, PERFORMANCE, adr/
 play/                  Scratch 6502 asm + binaries; not part of the package
 ```
 
