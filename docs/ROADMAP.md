@@ -90,7 +90,8 @@ foundation bullets below and `docs/ARCHITECTURE.md` §4.
 
 - **Bus refactor foundation**, in order: a hot-path guard test and a
   recorded throughput baseline
-  ([#79](https://github.com/ricky-groenewald/py6502/issues/79)); move the
+  ([#79](https://github.com/ricky-groenewald/py6502/issues/79), **done** in
+  [#93](https://github.com/ricky-groenewald/py6502/pull/93)); move the
   cycle loop from `BusController` into `System`
   ([#80](https://github.com/ricky-groenewald/py6502/issues/80)); an
   address mask, `remove_component`, and a `mirrors` count on `Memory`
